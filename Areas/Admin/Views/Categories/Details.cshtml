@@ -1,0 +1,21 @@
+@model Category
+@{
+    ViewData["Title"] = Model.CategoryName;
+}
+<div class="panel">
+    <partial name="_CategoryInfo" model="Model" />
+    @if (Model.Products.Any())
+    {
+        <h5 class="mt-4 mb-3">@L["Admin_Products"]</h5>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var p in Model.Products.OrderBy(p => p.ProductId))
+            {
+                <a asp-controller="Products" asp-action="Details" asp-route-id="@p.ProductId" class="table-chip text-decoration-none">@p.ProductName</a>
+            }
+        </div>
+    }
+    <div class="d-flex gap-2 mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="btn btn-riwaq"><i class="bi bi-pencil"></i> @L["Btn_Edit"]</a>
+        <a asp-action="Index" class="btn btn-outline-riwaq">@L["Btn_BackToList"]</a>
+    </div>
+</div>

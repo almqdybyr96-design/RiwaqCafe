@@ -1,0 +1,131 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = L["Nav_Home"];
+    var heroDrawing = Lang.IsArabic ? "/images/branding/hero-rtl.svg" : "/images/branding/hero.svg";
+    var heroLocal = Photos.Resolve("/images/branding/hero.svg");
+    var heroBackground = heroLocal.EndsWith(".svg")
+        ? $"url('{OnlinePhotos.Hero}'), url('{heroDrawing}')"
+        : $"url('{heroLocal}')";
+}
+
+<!-- ============ Hero ============ -->
+<section class="hero" style="background-image:@heroBackground">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-hero">
+            <div class="col-lg-7 hero-content">
+                <img src="@Cafe.LogoPath" alt="@L["Brand_Name"]" class="hero-logo mb-3" />
+                <div class="hero-brand"><span class="brand-ar">رِواق</span> <span class="sep">|</span> <span class="brand-en">Riwaq Café</span></div>
+                <h1 class="hero-title">@L["Hero_Title"]</h1>
+                <p class="hero-tagline">@L["Hero_Tagline"]</p>
+                <p class="hero-text">@L["Hero_Description"]</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Menu" asp-action="Index" class="btn btn-gold btn-lg"><i class="bi bi-journal-richtext"></i> @L["Btn_ExploreMenu"]</a>
+                    <a href="#offers" class="btn btn-outline-light btn-lg"><i class="bi bi-stars"></i> @L["Btn_ViewOffers"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Intro ============ -->
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="framed-image">
+                    <img src="@OnlinePhotos.Branding(Photos, "interior-1")" data-fb="/images/branding/interior-1.svg" alt="@L["About_InteriorAlt"]" class="img-fluid" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="section-kicker">@L["Home_IntroKicker"]</span>
+                <h2 class="section-title">@L["Home_IntroTitle"]</h2>
+                <p class="lead-text">@L["Home_IntroText"]</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-sm-4"><div class="feature-box"><i class="bi bi-cup-hot"></i><span>@L["Feature_Coffee"]</span></div></div>
+                    <div class="col-sm-4"><div class="feature-box"><i class="bi bi-cake2"></i><span>@L["Feature_Desserts"]</span></div></div>
+                    <div class="col-sm-4"><div class="feature-box"><i class="bi bi-house-heart"></i><span>@L["Feature_Ambience"]</span></div></div>
+                </div>
+                <a asp-controller="Home" asp-action="About" class="btn btn-outline-riwaq mt-4">@L["Btn_ReadMore"]</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Featured / popular ============ -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head text-center">
+            <span class="section-kicker">@L["Home_FeaturedKicker"]</span>
+            <h2 class="section-title">@L["Home_FeaturedTitle"]</h2>
+            <p class="section-sub">@L["Home_FeaturedSub"]</p>
+        </div>
+
+        <h3 class="sub-heading"><i class="bi bi-cup-straw"></i> @L["Home_PopularDrinks"]</h3>
+        <div class="row g-4 mb-5">
+            @foreach (var p in Model.PopularDrinks)
+            {
+                <partial name="_ProductCard" model="p" />
+            }
+        </div>
+
+        <h3 class="sub-heading"><i class="bi bi-cake2"></i> @L["Home_PopularDesserts"]</h3>
+        <div class="row g-4">
+            @foreach (var p in Model.PopularDesserts)
+            {
+                <partial name="_ProductCard" model="p" />
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ============ Special offers ============ -->
+<section class="section offers-section" id="offers">
+    <div class="container">
+        <div class="section-head text-center">
+            <span class="section-kicker kicker-light">@L["Home_OffersKicker"]</span>
+            <h2 class="section-title text-cream">@L["Home_OffersTitle"]</h2>
+            <p class="section-sub text-beige">@L["Home_OffersSub"]</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            @foreach (var p in Model.Offers)
+            {
+                <partial name="_ProductCard" model="p" view-data='new ViewDataDictionary(ViewData) { ["ColClass"] = "col-6 col-md-4 col-xl" }' />
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-controller="Menu" asp-action="Index" class="btn btn-gold btn-lg"><i class="bi bi-journal-richtext"></i> @L["Btn_ExploreMenu"]</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Contact strip ============ -->
+<section class="section">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="bi bi-geo-alt"></i>
+                    <h4>@L["Contact_Location"]</h4>
+                    <p>@L["Cafe_Location"]</p>
+                    <a href="@Cafe.MapUrl" target="_blank" rel="noopener" class="link-gold">@L["Contact_OpenMap"]</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="bi bi-telephone"></i>
+                    <h4>@L["Contact_Phone"]</h4>
+                    <p dir="ltr">@Cafe.Phone</p>
+                    <a href="tel:@Cafe.PhoneDial" class="link-gold">@L["Contact_CallNow"]</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="bi bi-clock"></i>
+                    <h4>@L["Footer_Hours"]</h4>
+                    <p>@L["Hours_Daily"]<br />@L["Hours_Time"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,42 @@
+@model Category
+<div asp-validation-summary="ModelOnly" class="alert alert-danger validation-summary"></div>
+<input type="hidden" asp-for="CategoryId" />
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="CategoryNameAr" class="form-label"></label>
+        <input asp-for="CategoryNameAr" class="form-control" dir="rtl" lang="ar" />
+        <span asp-validation-for="CategoryNameAr" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CategoryNameEn" class="form-label"></label>
+        <input asp-for="CategoryNameEn" class="form-control" dir="ltr" lang="en" />
+        <span asp-validation-for="CategoryNameEn" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DescriptionAr" class="form-label"></label>
+        <textarea asp-for="DescriptionAr" class="form-control" rows="3" dir="rtl" lang="ar"></textarea>
+        <span asp-validation-for="DescriptionAr" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DescriptionEn" class="form-label"></label>
+        <textarea asp-for="DescriptionEn" class="form-control" rows="3" dir="ltr" lang="en"></textarea>
+        <span asp-validation-for="DescriptionEn" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="DisplayOrder" class="form-label"></label>
+        <input asp-for="DisplayOrder" class="form-control" />
+        <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Icon" class="form-label"></label>
+        <input asp-for="Icon" class="form-control" dir="ltr" placeholder="bi-cup-hot" />
+        <div class="form-text">@L["Hint_Icon"]</div>
+        <span asp-validation-for="Icon" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 d-flex align-items-center">
+        <div class="form-check form-switch mt-4">
+            <input asp-for="IsDrinkCategory" class="form-check-input" />
+            <label asp-for="IsDrinkCategory" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

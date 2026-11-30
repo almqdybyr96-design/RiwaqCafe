@@ -1,0 +1,63 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = L["Admin_Products"];
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="panel">
+    <div class="panel-head">
+        <form method="get" asp-action="Index" class="d-flex flex-wrap gap-2">
+            <select name="categoryId" class="form-select" asp-items="ViewBag.CategoryFilter" onchange="this.form.submit()">
+                <option value="">@L["Menu_All"]</option>
+            </select>
+            <input type="search" name="q" value="@ViewData["Query"]" class="form-control" placeholder="@L["Menu_SearchPlaceholder"]" />
+            <button type="submit" class="btn btn-outline-riwaq"><i class="bi bi-search"></i></button>
+        </form>
+        <a asp-action="Create" class="btn btn-riwaq"><i class="bi bi-plus-lg"></i> @L["Btn_AddProduct"]</a>
+    </div>
+    <p class="text-muted small">@L["Admin_ProductsCountText", Model.Count()]</p>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>@L["F_Image"]</th>
+                    <th>@L["Lbl_Product"]</th>
+                    <th>@L["F_Category"]</th>
+                    <th>@L["F_Price"]</th>
+                    <th>@L["Admin_Addons"]</th>
+                    <th>@L["F_IsAvailable"]</th>
+                    <th>@L["Lbl_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="@(item.IsAvailable ? "" : "row-muted")">
+                        <td><img src="@item.ImageUrl" data-fb="@ProductImage.Fallback(item.ImageUrl)" alt="" class="thumb-sm" /></td>
+                        <td>
+                            <div class="fw-semibold">@item.ProductNameAr</div>
+                            <div class="small text-muted" dir="ltr">@item.ProductNameEn</div>
+                            @if (item.IsSpecialOffer) { <span class="badge badge-gold">@L["Lbl_Offer"]</span> }
+                            @if (item.IsFeatured) { <span class="badge bg-light text-dark">@L["Lbl_Popular"]</span> }
+                        </td>
+                        <td>@item.Category?.CategoryName</td>
+                        <td class="fw-semibold text-nowrap">@Lang.Price(item.Price)</td>
+                        <td><a asp-controller="ProductAddons" asp-action="Index" asp-route-productId="@item.ProductId" class="table-chip text-decoration-none">@item.Addons.Count</a></td>
+                        <td>
+                            <form asp-action="ToggleAvailability" asp-route-id="@item.ProductId" method="post">
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button type="submit" class="btn btn-sm @(item.IsAvailable ? "btn-success" : "btn-outline-secondary")">
+                                    @(item.IsAvailable ? L["Lbl_Available"] : L["Lbl_Unavailable"])
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-light" title="@L["Btn_Edit"]"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-sm btn-light" title="@L["Btn_Details"]"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-light text-danger" title="@L["Btn_Delete"]"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

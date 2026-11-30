@@ -1,0 +1,12 @@
+@model Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+<div class="panel">
+    <partial name="_ProductInfo" model="Model" />
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-riwaq"><i class="bi bi-pencil"></i> @L["Btn_Edit"]</a>
+        <a asp-controller="ProductAddons" asp-action="Create" asp-route-productId="@Model.ProductId" class="btn btn-outline-riwaq"><i class="bi bi-plus-lg"></i> @L["Btn_AddAddon"]</a>
+        <a asp-action="Index" class="btn btn-outline-riwaq">@L["Btn_BackToList"]</a>
+    </div>
+</div>

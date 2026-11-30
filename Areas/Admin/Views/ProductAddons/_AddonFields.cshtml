@@ -1,0 +1,30 @@
+@model ProductAddon
+<div asp-validation-summary="ModelOnly" class="alert alert-danger validation-summary"></div>
+<input type="hidden" asp-for="AddonId" />
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="AddonNameAr" class="form-label"></label>
+        <input asp-for="AddonNameAr" class="form-control" dir="rtl" lang="ar" />
+        <span asp-validation-for="AddonNameAr" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="AddonNameEn" class="form-label"></label>
+        <input asp-for="AddonNameEn" class="form-control" dir="ltr" lang="en" />
+        <span asp-validation-for="AddonNameEn" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="AdditionalPrice" class="form-label"></label>
+        <div class="input-group">
+            <input asp-for="AdditionalPrice" type="number" step="50" min="0" class="form-control" />
+            <span class="input-group-text">@(Lang.IsArabic ? "ر.ي" : "YER")</span>
+        </div>
+        <span asp-validation-for="AdditionalPrice" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="ProductId" class="form-label"></label>
+        <select asp-for="ProductId" class="form-select" asp-items="ViewBag.ProductList">
+            <option value="0">@L["Lbl_SelectProduct"]</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger small"></span>
+    </div>
+</div>

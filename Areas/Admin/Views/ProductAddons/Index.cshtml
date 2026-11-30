@@ -1,0 +1,48 @@
+@model IEnumerable<ProductAddon>
+@{
+    ViewData["Title"] = L["Admin_Addons"];
+    var productId = ViewData["ProductId"] as int?;
+}
+<div class="panel">
+    <div class="panel-head">
+        <form method="get" asp-action="Index" class="d-flex gap-2">
+            <select name="productId" class="form-select" asp-items="ViewBag.ProductFilter" onchange="this.form.submit()">
+                <option value="">@L["Admin_AllProducts"]</option>
+            </select>
+        </form>
+        <a asp-action="Create" asp-route-productId="@productId" class="btn btn-riwaq"><i class="bi bi-plus-lg"></i> @L["Btn_AddAddon"]</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>@L["F_AddonNameAr"]</th>
+                    <th>@L["F_AddonNameEn"]</th>
+                    <th>@L["F_AdditionalPrice"]</th>
+                    <th>@L["F_Product"]</th>
+                    <th>@L["Lbl_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.AddonNameAr</td>
+                        <td dir="ltr" class="text-start">@item.AddonNameEn</td>
+                        <td class="fw-semibold">+@Lang.Price(item.AdditionalPrice)</td>
+                        <td>@item.Product?.ProductName</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@item.AddonId" class="btn btn-sm btn-light" title="@L["Btn_Edit"]"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Details" asp-route-id="@item.AddonId" class="btn btn-sm btn-light" title="@L["Btn_Details"]"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.AddonId" class="btn btn-sm btn-light text-danger" title="@L["Btn_Delete"]"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <div class="empty-state small"><i class="bi bi-plus-square"></i><p>@L["Admin_NoAddons"]</p></div>
+        }
+    </div>
+</div>

@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = L["Nav_Contact"];
+}
+@await Html.PartialAsync("_PageHeader", new PageHeaderModel(L["Contact_Title"].Value, L["Contact_Subtitle"].Value))
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card h-100">
+                    <i class="bi bi-telephone"></i>
+                    <h4>@L["Contact_Phone"]</h4>
+                    <p dir="ltr">@Cafe.Phone</p>
+                    <a href="tel:@Cafe.PhoneDial" class="btn btn-riwaq btn-sm">@L["Contact_CallNow"]</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card h-100">
+                    <i class="bi bi-whatsapp"></i>
+                    <h4>@L["Contact_WhatsApp"]</h4>
+                    <p dir="ltr">@Cafe.Phone</p>
+                    <a href="@Cafe.WhatsAppUrl" target="_blank" rel="noopener" class="btn btn-riwaq btn-sm">@L["Contact_SendMessage"]</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card h-100">
+                    <i class="bi bi-geo-alt"></i>
+                    <h4>@L["Contact_Location"]</h4>
+                    <p>@L["Cafe_Location"]</p>
+                    <a href="@Cafe.MapUrl" target="_blank" rel="noopener" class="btn btn-riwaq btn-sm">@L["Contact_OpenMap"]</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card h-100">
+                    <i class="bi bi-clock"></i>
+                    <h4>@L["Footer_Hours"]</h4>
+                    <p>@L["Hours_Daily"]<br />@L["Hours_Time"]</p>
+                    <a asp-controller="Menu" asp-action="Index" class="btn btn-outline-riwaq btn-sm">@L["Btn_ExploreMenu"]</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-panel mt-5 text-center">
+            <h3 class="section-title">@L["Contact_OrderTitle"]</h3>
+            <p class="lead-text mb-4">@L["Contact_OrderText"]</p>
+            <a asp-controller="Menu" asp-action="Index" class="btn btn-riwaq btn-lg"><i class="bi bi-qr-code-scan"></i> @L["Btn_OrderNow"]</a>
+        </div>
+    </div>
+</section>

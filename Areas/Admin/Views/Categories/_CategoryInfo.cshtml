@@ -1,0 +1,11 @@
+@model Category
+<dl class="row details-list">
+    <dt class="col-sm-3">@L["F_CategoryNameAr"]</dt><dd class="col-sm-9">@Model.CategoryNameAr</dd>
+    <dt class="col-sm-3">@L["F_CategoryNameEn"]</dt><dd class="col-sm-9" dir="ltr">@Model.CategoryNameEn</dd>
+    <dt class="col-sm-3">@L["F_DescriptionAr"]</dt><dd class="col-sm-9">@Model.DescriptionAr</dd>
+    <dt class="col-sm-3">@L["F_DescriptionEn"]</dt><dd class="col-sm-9" dir="ltr">@Model.DescriptionEn</dd>
+    <dt class="col-sm-3">@L["F_DisplayOrder"]</dt><dd class="col-sm-9">@Model.DisplayOrder</dd>
+    <dt class="col-sm-3">@L["F_Icon"]</dt><dd class="col-sm-9"><i class="bi @Model.Icon text-gold"></i> <code>@Model.Icon</code></dd>
+    <dt class="col-sm-3">@L["F_IsDrinkCategory"]</dt><dd class="col-sm-9">@(Model.IsDrinkCategory ? L["Lbl_Yes"] : L["Lbl_No"])</dd>
+    <dt class="col-sm-3">@L["Admin_ProductsCount"]</dt><dd class="col-sm-9">@Model.Products.Count</dd>
+</dl>

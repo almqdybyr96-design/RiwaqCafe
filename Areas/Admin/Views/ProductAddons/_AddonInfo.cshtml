@@ -1,0 +1,7 @@
+@model ProductAddon
+<dl class="row details-list">
+    <dt class="col-sm-3">@L["F_AddonNameAr"]</dt><dd class="col-sm-9">@Model.AddonNameAr</dd>
+    <dt class="col-sm-3">@L["F_AddonNameEn"]</dt><dd class="col-sm-9" dir="ltr">@Model.AddonNameEn</dd>
+    <dt class="col-sm-3">@L["F_AdditionalPrice"]</dt><dd class="col-sm-9">+@Lang.Price(Model.AdditionalPrice)</dd>
+    <dt class="col-sm-3">@L["F_Product"]</dt><dd class="col-sm-9">@Model.Product?.ProductName</dd>
+</dl>

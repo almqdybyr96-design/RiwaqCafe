@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = L["Nav_About"];
+}
+@await Html.PartialAsync("_PageHeader", new PageHeaderModel(L["About_Title"].Value, L["About_Subtitle"].Value))
+
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 text-center">
+                <img src="@Cafe.LogoPath" alt="@L["Brand_Name"]" class="about-logo" />
+                <div class="about-brand mt-3"><span class="brand-ar">رِواق</span> <span class="sep">|</span> <span class="brand-en">Riwaq Café</span></div>
+            </div>
+            <div class="col-lg-7">
+                <span class="section-kicker">@L["About_Kicker"]</span>
+                <h2 class="section-title">@L["About_IntroTitle"]</h2>
+                <p class="lead-text">@L["About_Intro1"]</p>
+                <p class="lead-text">@L["About_Intro2"]</p>
+                <p class="lead-text fw-semibold text-coffee"><i class="bi bi-geo-alt-fill text-gold"></i> @L["About_Intro3"]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head text-center">
+            <span class="section-kicker">@L["About_GalleryKicker"]</span>
+            <h2 class="section-title">@L["About_GalleryTitle"]</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4"><figure class="gallery-item"><img src="@OnlinePhotos.Branding(Photos, "interior-1")" data-fb="/images/branding/interior-1.svg" alt="@L["About_InteriorAlt"]" class="img-fluid" /><figcaption>@L["About_Gallery1"]</figcaption></figure></div>
+            <div class="col-md-4"><figure class="gallery-item"><img src="@OnlinePhotos.Branding(Photos, "interior-2")" data-fb="/images/branding/interior-2.svg" alt="@L["About_InteriorAlt"]" class="img-fluid" /><figcaption>@L["About_Gallery2"]</figcaption></figure></div>
+            <div class="col-md-4"><figure class="gallery-item"><img src="@OnlinePhotos.Branding(Photos, "interior-3")" data-fb="/images/branding/interior-3.svg" alt="@L["About_InteriorAlt"]" class="img-fluid" /><figcaption>@L["About_Gallery3"]</figcaption></figure></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="story-card h-100">
+                    <i class="bi bi-book"></i>
+                    <h3>@L["About_StoryTitle"]</h3>
+                    <p>@L["About_StoryText"]</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="story-card h-100">
+                    <i class="bi bi-bullseye"></i>
+                    <h3>@L["About_MissionTitle"]</h3>
+                    <p>@L["About_MissionText"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head text-center">
+            <span class="section-kicker">@L["About_ValuesKicker"]</span>
+            <h2 class="section-title">@L["About_ValuesTitle"]</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3"><div class="value-card"><i class="bi bi-gem"></i><h4>@L["Value_Quality"]</h4><p>@L["Value_QualityText"]</p></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="value-card"><i class="bi bi-house-heart"></i><h4>@L["Value_Warmth"]</h4><p>@L["Value_WarmthText"]</p></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="value-card"><i class="bi bi-emoji-smile"></i><h4>@L["Value_Service"]</h4><p>@L["Value_ServiceText"]</p></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="value-card"><i class="bi bi-flower1"></i><h4>@L["Value_Freshness"]</h4><p>@L["Value_FreshnessText"]</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-panel">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <h3 class="section-title mb-3">@L["About_VisitTitle"]</h3>
+                    <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold"></i> @L["Cafe_Location"]</p>
+                    <p class="mb-2"><i class="bi bi-telephone-fill text-gold"></i> <a href="tel:@Cafe.PhoneDial" dir="ltr" class="link-coffee">@Cafe.Phone</a></p>
+                    <p class="mb-0"><i class="bi bi-clock-fill text-gold"></i> @L["Hours_Daily"] – @L["Hours_Time"]</p>
+                </div>
+                <div class="col-lg-5 text-lg-end">
+                    <a href="@Cafe.MapUrl" target="_blank" rel="noopener" class="btn btn-riwaq btn-lg"><i class="bi bi-map"></i> @L["Contact_OpenMap"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,8 @@
+@model Order
+@{
+    ViewData["Title"] = L["Admin_DeleteOrder"];
+}
+<div class="panel">
+    <partial name="_OrderHeader" model="Model" />
+    <partial name="_DeleteBox" model="Model.OrderId" />
+</div>

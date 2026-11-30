@@ -1,0 +1,13 @@
+@model Order
+@{
+    ViewData["Title"] = L["Admin_EditOrder"];
+}
+<div class="panel form-panel">
+    <p class="mb-3"><span class="text-muted">@L["F_OrderNumber"]:</span> <strong dir="ltr">@Model.OrderNumber</strong>
+        · <span class="text-muted">@L["F_TotalAmount"]:</span> <strong>@Lang.Price(Model.TotalAmount)</strong></p>
+    <form asp-action="Edit" asp-route-id="@Model.OrderId" method="post">
+        <partial name="_OrderFields" model="Model" />
+        <partial name="_FormButtons" model='"Btn_Save"' />
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

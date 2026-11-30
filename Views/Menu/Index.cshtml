@@ -1,0 +1,87 @@
+@model MenuViewModel
+@{
+    ViewData["Title"] = L["Nav_Menu"];
+    var offerCategory = Model.Offers.Count > 0 ? Model.Categories.FirstOrDefault(c => c.CategoryId == Model.Offers[0].CategoryId) : null;
+}
+@await Html.PartialAsync("_PageHeader", new PageHeaderModel(L["Menu_Title"].Value, L["Menu_Subtitle"].Value))
+
+<section class="section pt-4">
+    <div class="container">
+        <!-- Search -->
+        <form method="get" asp-action="Index" class="menu-search mb-4" role="search">
+            @if (Model.SelectedCategoryId.HasValue)
+            {
+                <input type="hidden" name="category" value="@Model.SelectedCategoryId" />
+            }
+            <div class="input-group input-group-lg">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" name="q" id="menu-search" value="@Model.Query" class="form-control" maxlength="60"
+                       placeholder="@L["Menu_SearchPlaceholder"]" aria-label="@L["Menu_SearchPlaceholder"]" autocomplete="off" />
+                <button class="btn btn-riwaq" type="submit">@L["Btn_Search"]</button>
+            </div>
+        </form>
+
+        <!-- Category filters -->
+        <nav class="category-filter mb-5" aria-label="@L["Menu_Categories"]">
+            <a asp-action="Index" asp-route-q="@Model.Query" class="filter-chip @(Model.SelectedCategoryId == null ? "active" : "")">
+                <i class="bi bi-grid"></i> @L["Menu_All"]
+            </a>
+            @foreach (var c in Model.Categories)
+            {
+                <a asp-action="Index" asp-route-category="@c.CategoryId" asp-route-q="@Model.Query"
+                   class="filter-chip @(Model.SelectedCategoryId == c.CategoryId ? "active" : "")">
+                    <i class="bi @(c.Icon ?? "bi-cup")"></i> @c.CategoryName
+                </a>
+            }
+        </nav>
+
+        @if (!string.IsNullOrEmpty(Model.Query))
+        {
+            <p class="text-muted mb-4">@L["Menu_ResultsFor", Model.ResultCount, Model.Query]
+                <a asp-action="Index" asp-route-category="@Model.SelectedCategoryId" class="link-gold ms-2">@L["Menu_ClearSearch"]</a></p>
+        }
+
+        @if (Model.ResultCount == 0)
+        {
+            <div class="empty-state">
+                <i class="bi bi-cup"></i>
+                <p>@L["Menu_NoResults"]</p>
+                <a asp-action="Index" class="btn btn-riwaq">@L["Menu_All"]</a>
+            </div>
+        }
+
+        <p id="live-search-empty" class="empty-state d-none"><i class="bi bi-search"></i><span>@L["Menu_NoResults"]</span></p>
+
+        @if (Model.Offers.Count > 0)
+        {
+            <section class="menu-section offers-block" data-section>
+                <div class="menu-section-head">
+                    <h2><i class="bi bi-stars"></i> @(offerCategory?.CategoryName ?? L["Home_OffersTitle"].Value)</h2>
+                    <p>@(offerCategory?.Description)</p>
+                </div>
+                <div class="row g-4">
+                    @foreach (var p in Model.Offers)
+                    {
+                        <partial name="_ProductCard" model="p" view-data='new ViewDataDictionary(ViewData) { ["ColClass"] = "col-6 col-md-4 col-xl" }' />
+                    }
+                </div>
+            </section>
+        }
+
+        @foreach (var sec in Model.Sections)
+        {
+            <section class="menu-section" id="cat-@sec.Category.CategoryId" data-section>
+                <div class="menu-section-head">
+                    <h2><i class="bi @(sec.Category.Icon ?? "bi-cup")"></i> @sec.Category.CategoryName</h2>
+                    <p>@sec.Category.Description</p>
+                </div>
+                <div class="row g-4">
+                    @foreach (var p in sec.Products)
+                    {
+                        <partial name="_ProductCard" model="p" />
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</section>

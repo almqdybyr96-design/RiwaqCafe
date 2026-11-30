@@ -1,0 +1,8 @@
+@* Confirmation footer used by the scaffolded Delete pages. Model = id of the record. *@
+@model int
+<div class="alert alert-danger mt-4"><i class="bi bi-exclamation-octagon"></i> @L["Msg_ConfirmDelete"]</div>
+<form asp-action="Delete" method="post" class="d-flex flex-wrap gap-2">
+    <input type="hidden" name="id" value="@Model" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i> @L["Btn_Delete"]</button>
+    <a asp-action="Index" class="btn btn-outline-riwaq">@L["Btn_BackToList"]</a>
+</form>

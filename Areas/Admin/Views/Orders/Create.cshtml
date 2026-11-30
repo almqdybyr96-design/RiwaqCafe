@@ -1,0 +1,12 @@
+@model Order
+@{
+    ViewData["Title"] = L["Btn_AddOrder"];
+}
+<div class="panel form-panel">
+    <div class="alert alert-cream small"><i class="bi bi-info-circle"></i> @L["Admin_CreateOrderHint"]</div>
+    <form asp-action="Create" method="post">
+        <partial name="_OrderFields" model="Model" />
+        <partial name="_FormButtons" model='"Btn_Create"' />
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

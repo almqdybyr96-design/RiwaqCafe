@@ -1,0 +1,25 @@
+@model Product
+<div class="row g-4">
+    <div class="col-md-4"><img src="@Model.ImageUrl" data-fb="@ProductImage.Fallback(Model.ImageUrl)" alt="@Model.ProductName" class="img-fluid rounded-4 shadow-sm" /></div>
+    <div class="col-md-8">
+        <dl class="row details-list">
+            <dt class="col-sm-4">@L["F_ProductNameAr"]</dt><dd class="col-sm-8">@Model.ProductNameAr</dd>
+            <dt class="col-sm-4">@L["F_ProductNameEn"]</dt><dd class="col-sm-8" dir="ltr">@Model.ProductNameEn</dd>
+            <dt class="col-sm-4">@L["F_DescriptionAr"]</dt><dd class="col-sm-8">@Model.DescriptionAr</dd>
+            <dt class="col-sm-4">@L["F_DescriptionEn"]</dt><dd class="col-sm-8" dir="ltr">@Model.DescriptionEn</dd>
+            <dt class="col-sm-4">@L["F_Price"]</dt><dd class="col-sm-8 fw-bold">@Lang.Price(Model.Price)</dd>
+            <dt class="col-sm-4">@L["F_Category"]</dt><dd class="col-sm-8">@Model.Category?.CategoryName</dd>
+            <dt class="col-sm-4">@L["F_IsAvailable"]</dt><dd class="col-sm-8">@(Model.IsAvailable ? L["Lbl_Yes"] : L["Lbl_No"])</dd>
+            <dt class="col-sm-4">@L["F_IsFeatured"]</dt><dd class="col-sm-8">@(Model.IsFeatured ? L["Lbl_Yes"] : L["Lbl_No"])</dd>
+            <dt class="col-sm-4">@L["F_IsSpecialOffer"]</dt><dd class="col-sm-8">@(Model.IsSpecialOffer ? L["Lbl_Yes"] : L["Lbl_No"])</dd>
+            <dt class="col-sm-4">@L["Admin_Addons"]</dt>
+            <dd class="col-sm-8">
+                @if (!Model.Addons.Any()) { <span class="text-muted">—</span> }
+                @foreach (var a in Model.Addons)
+                {
+                    <span class="addon-chip">@a.AddonName (+@Lang.Price(a.AdditionalPrice))</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = L["Nav_Cart"];
+}
+@await Html.PartialAsync("_PageHeader", new PageHeaderModel(L["Cart_Title"].Value, L["Cart_Subtitle"].Value))
+
+<section class="section pt-4">
+    <div class="container">
+        <div id="cart-container">
+            <partial name="_CartContent" model="Model" />
+        </div>
+    </div>
+</section>

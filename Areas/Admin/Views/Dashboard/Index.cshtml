@@ -1,0 +1,53 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = L["Nav_Dashboard"];
+    var s = Model.Stats;
+    var filters = new (OrderStatus? Status, string Key)[]
+    {
+        (null, "Dash_FilterAll"), (OrderStatus.New, "Status_New"), (OrderStatus.Accepted, "Status_Accepted"),
+        (OrderStatus.Preparing, "Status_Preparing"), (OrderStatus.Ready, "Status_Ready"),
+        (OrderStatus.Completed, "Status_Completed"), (OrderStatus.Cancelled, "Status_Cancelled")
+    };
+}
+<div id="dashboard"
+     data-summary-url="@Url.Action("Summary")"
+     data-table-url="@Url.Action("OrdersTable", new { status = Model.StatusFilter })"
+     data-latest-id="@s.LatestOrderId"
+     data-signature="@s.Signature">
+
+    <div class="new-order-alert d-none" id="new-order-alert" role="alert">
+        <i class="bi bi-bell-fill"></i> <span>@L["Dash_NewOrderArrived"]</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card"><i class="bi bi-receipt"></i><span>@L["Dash_TotalOrders"]</span><strong data-stat="total">@s.TotalOrders</strong></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card stat-new @(s.NewOrders > 0 ? "has-new" : "")" id="stat-new-card"><i class="bi bi-bell"></i><span>@L["Dash_NewOrders"]</span><strong data-stat="new">@s.NewOrders</strong></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card stat-pending"><i class="bi bi-hourglass-split"></i><span>@L["Dash_PendingOrders"]</span><strong data-stat="pending">@s.PendingOrders</strong></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card stat-preparing"><i class="bi bi-fire"></i><span>@L["Dash_PreparingOrders"]</span><strong data-stat="preparing">@s.PreparingOrders</strong></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card stat-ready"><i class="bi bi-check2-circle"></i><span>@L["Dash_ReadyOrders"]</span><strong data-stat="ready">@s.ReadyOrders</strong></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card stat-completed"><i class="bi bi-check-all"></i><span>@L["Dash_CompletedOrders"]</span><strong data-stat="completed">@s.CompletedOrders</strong></div></div>
+        <div class="col-12 col-md-8 col-xl"><div class="stat-card stat-sales"><i class="bi bi-cash-coin"></i><span>@L["Dash_TotalSales"]</span><strong data-stat="totalSales">@Lang.Price(s.TotalSales)</strong></div></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            <div class="status-tabs">
+                @foreach (var f in filters)
+                {
+                    <a asp-action="Index" asp-route-status="@f.Status" class="status-tab @(Model.StatusFilter == f.Status ? "active" : "")">@L[f.Key]</a>
+                }
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="live-dot" title="@L["Dash_Live"]"></span><small class="text-muted">@L["Dash_Live"]</small>
+                <button type="button" class="btn btn-outline-riwaq btn-sm" id="sound-toggle"><i class="bi bi-volume-mute"></i> <span>@L["Dash_SoundOff"]</span></button>
+            </div>
+        </div>
+        <div id="orders-table">
+            <partial name="_OrdersTable" model="Model.Orders" />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

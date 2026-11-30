@@ -1,0 +1,64 @@
+@model List<Order>
+@if (Model.Count == 0)
+{
+    <div class="empty-state small"><i class="bi bi-inbox"></i><p>@L["Dash_NoOrders"]</p></div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>@L["F_OrderNumber"]</th>
+                    <th>@L["F_CustomerName"]</th>
+                    <th class="text-center">@L["F_TableNumber"]</th>
+                    <th>@L["F_OrderDate"]</th>
+                    <th>@L["Dash_OrderedItems"]</th>
+                    <th>@L["F_TotalAmount"]</th>
+                    <th>@L["F_OrderStatus"]</th>
+                    <th>@L["Lbl_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr class="@(o.OrderStatus == OrderStatus.New ? "row-new" : "")" data-order-id="@o.OrderId">
+                        <td class="fw-bold text-nowrap" dir="ltr">@o.OrderNumber</td>
+                        <td>@o.CustomerName</td>
+                        <td class="text-center"><span class="table-chip">@o.TableNumber</span></td>
+                        <td class="text-nowrap small" dir="ltr">@Lang.Date(o.OrderDate)</td>
+                        <td>
+                            <ul class="order-items-list">
+                                @foreach (var d in o.OrderDetails.OrderBy(x => x.OrderDetailId))
+                                {
+                                    <li>
+                                        <span class="qty">@d.Quantity×</span> @(d.Product?.ProductName)
+                                        @if (d.OrderDetailAddons.Any())
+                                        {
+                                            <span class="addons">(+ @(string.Join(Lang.IsArabic ? "، " : ", ", d.OrderDetailAddons.Select(a => a.Addon?.AddonName))))</span>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        </td>
+                        <td class="fw-semibold text-nowrap">@Lang.Price(o.TotalAmount)</td>
+                        <td><partial name="_StatusBadge" model="o.OrderStatus" /></td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                @foreach (var next in OrderService.NextStatuses(o.OrderStatus))
+                                {
+                                    <form asp-area="Admin" asp-controller="Dashboard" asp-action="ChangeStatus" method="post" class="js-status-form">
+                                        <input type="hidden" name="id" value="@o.OrderId" />
+                                        <input type="hidden" name="status" value="@next" />
+                                        <button type="submit" class="btn btn-sm action-@next.ToString().ToLowerInvariant()">@L["Action_" + next]</button>
+                                    </form>
+                                }
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Details" asp-route-id="@o.OrderId" class="btn btn-sm btn-light" title="@L["Btn_Details"]"><i class="bi bi-eye"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

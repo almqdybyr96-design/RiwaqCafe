@@ -1,0 +1,41 @@
+@model IEnumerable<Category>
+@{
+    ViewData["Title"] = L["Admin_Categories"];
+}
+<div class="panel">
+    <div class="panel-head">
+        <p class="text-muted mb-0">@L["Admin_CategoriesHint"]</p>
+        <a asp-action="Create" class="btn btn-riwaq"><i class="bi bi-plus-lg"></i> @L["Btn_AddCategory"]</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>@L["F_DisplayOrder"]</th>
+                    <th>@L["F_CategoryNameAr"]</th>
+                    <th>@L["F_CategoryNameEn"]</th>
+                    <th>@L["Admin_ProductsCount"]</th>
+                    <th>@L["F_IsDrinkCategory"]</th>
+                    <th>@L["Lbl_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DisplayOrder</td>
+                        <td><i class="bi @(item.Icon ?? "bi-cup") text-gold"></i> @item.CategoryNameAr</td>
+                        <td dir="ltr" class="text-start">@item.CategoryNameEn</td>
+                        <td><span class="table-chip">@item.Products.Count</span></td>
+                        <td>@(item.IsDrinkCategory ? L["Lbl_Yes"] : L["Lbl_No"])</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-sm btn-light" title="@L["Btn_Edit"]"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-sm btn-light" title="@L["Btn_Details"]"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-sm btn-light text-danger" title="@L["Btn_Delete"]"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

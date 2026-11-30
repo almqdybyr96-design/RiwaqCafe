@@ -1,0 +1,57 @@
+@model Order
+@{
+    ViewData["Title"] = L["Confirm_Title"];
+}
+<section class="section">
+    <div class="container">
+        <div class="confirm-card mx-auto">
+            <div class="confirm-icon"><i class="bi bi-check-lg"></i></div>
+            <h1 class="section-title text-center">@L["Confirm_Title"]</h1>
+            <p class="text-center lead-text">@L["Confirm_Text", Model.CustomerName]</p>
+
+            <div class="order-number-box">
+                <span>@L["F_OrderNumber"]</span>
+                <strong dir="ltr">@Model.OrderNumber</strong>
+            </div>
+
+            <div class="row text-center g-3 my-3">
+                <div class="col-4"><div class="mini-stat"><span>@L["F_TableNumber"]</span><strong>@Model.TableNumber</strong></div></div>
+                <div class="col-4"><div class="mini-stat"><span>@L["F_OrderDate"]</span><strong dir="ltr">@Lang.Time(Model.OrderDate)</strong></div></div>
+                <div class="col-4"><div class="mini-stat"><span>@L["F_OrderStatus"]</span><strong id="order-status" data-url="@Url.Action("Status", new { id = Model.OrderNumber })"><partial name="_StatusBadge" model="Model.OrderStatus" /></strong></div></div>
+            </div>
+
+            <partial name="_OrderItems" model="Model" />
+
+            <p class="text-center text-muted small mt-4"><i class="bi bi-arrow-repeat"></i> @L["Confirm_LiveStatus"]</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+                <a asp-controller="Menu" asp-action="Index" class="btn btn-riwaq"><i class="bi bi-journal-richtext"></i> @L["Btn_OrderMore"]</a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-riwaq">@L["Btn_BackHome"]</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const el = document.getElementById('order-status');
+            if (!el) return;
+            const icons = { New: 'bi-bell-fill', Accepted: 'bi-hourglass-split', Preparing: 'bi-fire', Ready: 'bi-check2-circle', Completed: 'bi-check-all', Cancelled: 'bi-x-circle' };
+            let last = '@Model.OrderStatus';
+            async function poll() {
+                try {
+                    const res = await fetch(el.dataset.url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data.status !== last) {
+                        last = data.status;
+                        el.innerHTML = '<span class="status-badge status-' + data.status.toLowerCase() + '"><i class="bi ' + (icons[data.status] || '') + '"></i> ' + data.text + '</span>';
+                        if (window.riwaqToast) window.riwaqToast(data.text, 'success');
+                    }
+                    if (last === 'Completed' || last === 'Cancelled') clearInterval(timer);
+                } catch (e) { /* network hiccup – try again next time */ }
+            }
+            const timer = setInterval(poll, 10000);
+        })();
+    </script>
+}

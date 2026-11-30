@@ -1,0 +1,29 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string c) => controller == c ? "active" : "";
+    var isAdmin = User.IsInRole(Roles.Admin);
+}
+<aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar">
+    <div class="sidebar-brand">
+        <img src="@Cafe.LogoPath" alt="@L["Brand_Name"]" />
+        <div>
+            <div class="brand-ar">رِواق</div>
+            <div class="brand-en">@L["Admin_Panel"]</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="@L["Btn_Close"]"></button>
+    </div>
+    <nav class="sidebar-nav">
+        <span class="sidebar-label">@L["Admin_Orders"]</span>
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="@Active("Dashboard")"><i class="bi bi-speedometer2"></i> @L["Nav_Dashboard"]</a>
+        <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="@Active("Orders")"><i class="bi bi-receipt"></i> @L["Admin_AllOrders"]</a>
+        @if (isAdmin)
+        {
+            <span class="sidebar-label">@L["Admin_MenuManagement"]</span>
+            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="@Active("Products")"><i class="bi bi-cup-hot"></i> @L["Admin_Products"]</a>
+            <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="@Active("Categories")"><i class="bi bi-tags"></i> @L["Admin_Categories"]</a>
+            <a asp-area="Admin" asp-controller="ProductAddons" asp-action="Index" class="@Active("ProductAddons")"><i class="bi bi-plus-square"></i> @L["Admin_Addons"]</a>
+        }
+        <span class="sidebar-label">@L["Admin_Website"]</span>
+        <a asp-area="" asp-controller="Home" asp-action="Index" target="_blank"><i class="bi bi-box-arrow-up-right"></i> @L["Admin_ViewSite"]</a>
+    </nav>
+</aside>

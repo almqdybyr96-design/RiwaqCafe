@@ -1,0 +1,16 @@
+@model Category
+@{
+    ViewData["Title"] = L["Admin_DeleteCategory"];
+}
+<div class="panel">
+    <partial name="_CategoryInfo" model="Model" />
+    @if (Model.Products.Any())
+    {
+        <div class="alert alert-warning mt-3"><i class="bi bi-exclamation-triangle"></i> @L["Msg_CategoryHasProducts"]</div>
+        <a asp-action="Index" class="btn btn-outline-riwaq">@L["Btn_BackToList"]</a>
+    }
+    else
+    {
+        <partial name="_DeleteBox" model="Model.CategoryId" />
+    }
+</div>

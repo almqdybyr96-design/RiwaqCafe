@@ -1,0 +1,8 @@
+@model ProductAddon
+@{
+    ViewData["Title"] = L["Admin_DeleteAddon"];
+}
+<div class="panel">
+    <partial name="_AddonInfo" model="Model" />
+    <partial name="_DeleteBox" model="Model.AddonId" />
+</div>

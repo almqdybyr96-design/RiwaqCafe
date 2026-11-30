@@ -1,0 +1,29 @@
+@model Order
+<div asp-validation-summary="ModelOnly" class="alert alert-danger validation-summary"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="TableNumber" class="form-label"></label>
+        <input asp-for="TableNumber" type="number" min="1" max="50" class="form-control" />
+        <span asp-validation-for="TableNumber" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="OrderStatus" class="form-label"></label>
+        <select asp-for="OrderStatus" class="form-select">
+            @foreach (var s in Enum.GetValues<OrderStatus>())
+            {
+                <option value="@s">@L["Status_" + s]</option>
+            }
+        </select>
+        <span asp-validation-for="OrderStatus" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Notes" class="text-danger small"></span>
+    </div>
+</div>

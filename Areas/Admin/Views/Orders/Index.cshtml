@@ -1,0 +1,74 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = L["Admin_AllOrders"];
+    var status = ViewData["Status"] as OrderStatus?;
+    var isAdmin = User.IsInRole(Roles.Admin);
+}
+<div class="panel">
+    <div class="panel-head">
+        <form method="get" asp-action="Index" class="d-flex flex-wrap gap-2">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+                <option value="">@L["Dash_FilterAll"]</option>
+                @foreach (var s in Enum.GetValues<OrderStatus>())
+                {
+                    if (status == s)
+                    {
+                        <option value="@s" selected>@L["Status_" + s]</option>
+                    }
+                    else
+                    {
+                        <option value="@s">@L["Status_" + s]</option>
+                    }
+                }
+            </select>
+            <input type="search" name="q" value="@ViewData["Query"]" class="form-control" placeholder="@L["Admin_SearchOrders"]" />
+            <button type="submit" class="btn btn-outline-riwaq"><i class="bi bi-search"></i></button>
+        </form>
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-riwaq"><i class="bi bi-plus-lg"></i> @L["Btn_AddOrder"]</a>
+        }
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>@L["F_OrderNumber"]</th>
+                    <th>@L["F_CustomerName"]</th>
+                    <th class="text-center">@L["F_TableNumber"]</th>
+                    <th>@L["F_OrderDate"]</th>
+                    <th>@L["Admin_ItemsCount"]</th>
+                    <th>@L["F_TotalAmount"]</th>
+                    <th>@L["F_OrderStatus"]</th>
+                    <th>@L["Lbl_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold" dir="ltr">@item.OrderNumber</td>
+                        <td>@item.CustomerName</td>
+                        <td class="text-center"><span class="table-chip">@item.TableNumber</span></td>
+                        <td class="small text-nowrap" dir="ltr">@Lang.Date(item.OrderDate)</td>
+                        <td>@item.OrderDetails.Sum(d => d.Quantity)</td>
+                        <td class="fw-semibold text-nowrap">@Lang.Price(item.TotalAmount)</td>
+                        <td><partial name="_StatusBadge" model="item.OrderStatus" /></td>
+                        <td class="text-nowrap">
+                            <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-light" title="@L["Btn_Details"]"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-sm btn-light" title="@L["Btn_Edit"]"><i class="bi bi-pencil"></i></a>
+                            @if (isAdmin)
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.OrderId" class="btn btn-sm btn-light text-danger" title="@L["Btn_Delete"]"><i class="bi bi-trash3"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <div class="empty-state small"><i class="bi bi-inbox"></i><p>@L["Dash_NoOrders"]</p></div>
+        }
+    </div>
+</div>

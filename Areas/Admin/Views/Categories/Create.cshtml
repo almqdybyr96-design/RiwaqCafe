@@ -1,0 +1,11 @@
+@model Category
+@{
+    ViewData["Title"] = L["Btn_AddCategory"];
+}
+<div class="panel form-panel">
+    <form asp-action="Create" method="post">
+        <partial name="_CategoryFields" model="Model" />
+        <partial name="_FormButtons" model='"Btn_Create"' />
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

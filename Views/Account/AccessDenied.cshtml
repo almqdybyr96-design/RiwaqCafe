@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = L["Access_Title"];
+}
+<section class="section">
+    <div class="container text-center py-5">
+        <i class="bi bi-shield-lock display-1 text-gold"></i>
+        <h1 class="section-title mt-3">@L["Access_Title"]</h1>
+        <p class="text-muted">@L["Access_Text"]</p>
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-riwaq mt-2">@L["Nav_Dashboard"]</a>
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-riwaq mt-2">@L["Btn_BackHome"]</a>
+    </div>
+</section>

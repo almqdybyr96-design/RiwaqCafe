@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About_Gallery1" xml:space="preserve"><value>Arches and quiet seating</value></data>
+  <data name="About_Gallery2" xml:space="preserve"><value>The coffee bar</value></data>
+  <data name="About_Gallery3" xml:space="preserve"><value>The cozy family corner</value></data>
+  <data name="About_GalleryKicker" xml:space="preserve"><value>Inside Riwaq</value></data>
+  <data name="About_GalleryTitle" xml:space="preserve"><value>Our Café Interior</value></data>
+  <data name="About_InteriorAlt" xml:space="preserve"><value>Inside Riwaq Café</value></data>
+  <data name="About_Intro1" xml:space="preserve"><value>Riwaq is a café that brings together a calm atmosphere and a distinctive taste, offering our guests an enjoyable experience of specialty coffee, refreshing drinks, fresh desserts and light meals.</value></data>
+  <data name="About_Intro2" xml:space="preserve"><value>At Riwaq we strive to offer a place that combines quality products, a warm atmosphere and excellent service, so we can be part of your most beautiful everyday moments.</value></data>
+  <data name="About_Intro3" xml:space="preserve"><value>Visit us in Al Mukalla – Hadhramaut.</value></data>
+  <data name="About_IntroTitle" xml:space="preserve"><value>Riwaq… your favourite place in Al Mukalla</value></data>
+  <data name="About_Kicker" xml:space="preserve"><value>Welcome</value></data>
+  <data name="About_MissionText" xml:space="preserve"><value>To serve high-quality specialty coffee, drinks and desserts at fair prices, with fast and friendly service and an easy ordering experience straight from your table.</value></data>
+  <data name="About_MissionTitle" xml:space="preserve"><value>Our Mission</value></data>
+  <data name="About_StoryText" xml:space="preserve"><value>Riwaq was born from Al Mukalla's love of coffee and long gatherings. We chose the name “Riwaq” – the arched portico that brings people together and offers shade and calm – and designed a place where every guest feels at home.</value></data>
+  <data name="About_StoryTitle" xml:space="preserve"><value>Our Story</value></data>
+  <data name="About_Subtitle" xml:space="preserve"><value>Get to know Riwaq and our story</value></data>
+  <data name="About_Title" xml:space="preserve"><value>About Us</value></data>
+  <data name="About_ValuesKicker" xml:space="preserve"><value>What we believe in</value></data>
+  <data name="About_ValuesTitle" xml:space="preserve"><value>Our Values</value></data>
+  <data name="About_VisitTitle" xml:space="preserve"><value>Visit Us</value></data>
+  <data name="Access_Text" xml:space="preserve"><value>You do not have permission to open this page.</value></data>
+  <data name="Access_Title" xml:space="preserve"><value>Access denied</value></data>
+  <data name="Action_Accepted" xml:space="preserve"><value>Accept</value></data>
+  <data name="Action_Cancelled" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Action_Completed" xml:space="preserve"><value>Complete</value></data>
+  <data name="Action_New" xml:space="preserve"><value>Mark as new</value></data>
+  <data name="Action_Preparing" xml:space="preserve"><value>Start preparing</value></data>
+  <data name="Action_Ready" xml:space="preserve"><value>Mark ready</value></data>
+  <data name="Admin_Addons" xml:space="preserve"><value>Add-ons</value></data>
+  <data name="Admin_AllOrders" xml:space="preserve"><value>All Orders</value></data>
+  <data name="Admin_AllProducts" xml:space="preserve"><value>All products</value></data>
+  <data name="Admin_Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Admin_CategoriesHint" xml:space="preserve"><value>Categories are shown on the menu by their display order.</value></data>
+  <data name="Admin_CreateOrderHint" xml:space="preserve"><value>The order number is generated automatically. Orders sent by customers from the website appear in the dashboard instantly.</value></data>
+  <data name="Admin_DeleteAddon" xml:space="preserve"><value>Delete Add-on</value></data>
+  <data name="Admin_DeleteCategory" xml:space="preserve"><value>Delete Category</value></data>
+  <data name="Admin_DeleteOrder" xml:space="preserve"><value>Delete Order</value></data>
+  <data name="Admin_DeleteProduct" xml:space="preserve"><value>Delete Product</value></data>
+  <data name="Admin_EditAddon" xml:space="preserve"><value>Edit Add-on</value></data>
+  <data name="Admin_EditCategory" xml:space="preserve"><value>Edit Category</value></data>
+  <data name="Admin_EditOrder" xml:space="preserve"><value>Edit Order</value></data>
+  <data name="Admin_EditProduct" xml:space="preserve"><value>Edit Product</value></data>
+  <data name="Admin_ItemsCount" xml:space="preserve"><value>Items</value></data>
+  <data name="Admin_ManageStatus" xml:space="preserve"><value>Manage status</value></data>
+  <data name="Admin_MenuManagement" xml:space="preserve"><value>Menu management</value></data>
+  <data name="Admin_NoAddons" xml:space="preserve"><value>No add-ons found.</value></data>
+  <data name="Admin_Orders" xml:space="preserve"><value>Orders</value></data>
+  <data name="Admin_Panel" xml:space="preserve"><value>Admin Panel</value></data>
+  <data name="Admin_Products" xml:space="preserve"><value>Products</value></data>
+  <data name="Admin_ProductsCount" xml:space="preserve"><value>Products</value></data>
+  <data name="Admin_ProductsCountText" xml:space="preserve"><value>Results: {0}</value></data>
+  <data name="Admin_SearchOrders" xml:space="preserve"><value>Order number or customer name</value></data>
+  <data name="Admin_ViewSite" xml:space="preserve"><value>View website</value></data>
+  <data name="Admin_Website" xml:space="preserve"><value>Website</value></data>
+  <data name="Brand_Name" xml:space="preserve"><value>Riwaq Café</value></data>
+  <data name="Btn_AddAddon" xml:space="preserve"><value>Add Add-on</value></data>
+  <data name="Btn_AddCategory" xml:space="preserve"><value>Add Category</value></data>
+  <data name="Btn_AddOrder" xml:space="preserve"><value>Add Order</value></data>
+  <data name="Btn_AddProduct" xml:space="preserve"><value>Add Product</value></data>
+  <data name="Btn_AddToCart" xml:space="preserve"><value>Add to Cart</value></data>
+  <data name="Btn_BackHome" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="Btn_BackToDashboard" xml:space="preserve"><value>Back to dashboard</value></data>
+  <data name="Btn_BackToList" xml:space="preserve"><value>Back to list</value></data>
+  <data name="Btn_Checkout" xml:space="preserve"><value>Proceed to Checkout</value></data>
+  <data name="Btn_ClearCart" xml:space="preserve"><value>Clear cart</value></data>
+  <data name="Btn_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Btn_ConfirmOrder" xml:space="preserve"><value>Confirm Order</value></data>
+  <data name="Btn_ContinueShopping" xml:space="preserve"><value>Continue Shopping</value></data>
+  <data name="Btn_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Btn_Decrease" xml:space="preserve"><value>Decrease quantity</value></data>
+  <data name="Btn_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Btn_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Btn_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Btn_EditCart" xml:space="preserve"><value>Edit cart</value></data>
+  <data name="Btn_ExploreMenu" xml:space="preserve"><value>Explore Our Menu</value></data>
+  <data name="Btn_Increase" xml:space="preserve"><value>Increase quantity</value></data>
+  <data name="Btn_Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="Btn_Logout" xml:space="preserve"><value>Log out</value></data>
+  <data name="Btn_OrderMore" xml:space="preserve"><value>Order more</value></data>
+  <data name="Btn_OrderNow" xml:space="preserve"><value>Order Now</value></data>
+  <data name="Btn_ReadMore" xml:space="preserve"><value>Read more about us</value></data>
+  <data name="Btn_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Btn_Save" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Btn_SaveExtras" xml:space="preserve"><value>Save extras</value></data>
+  <data name="Btn_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Btn_ViewOffers" xml:space="preserve"><value>Special Offers</value></data>
+  <data name="Cafe_Location" xml:space="preserve"><value>Al Mukalla, Hadhramaut, Yemen</value></data>
+  <data name="Cart_Added" xml:space="preserve"><value>Item added to your cart.</value></data>
+  <data name="Cart_Cleared" xml:space="preserve"><value>Your cart has been cleared.</value></data>
+  <data name="Cart_EditExtras" xml:space="preserve"><value>Edit extras</value></data>
+  <data name="Cart_Empty" xml:space="preserve"><value>Your cart is empty</value></data>
+  <data name="Cart_EmptyText" xml:space="preserve"><value>You haven't added anything yet. Browse our menu and pick what you like.</value></data>
+  <data name="Cart_HasUnavailable" xml:space="preserve"><value>Some items in your cart are no longer available. Please remove them to place your order.</value></data>
+  <data name="Cart_InvalidQuantity" xml:space="preserve"><value>Quantity must be between 1 and 50.</value></data>
+  <data name="Cart_ItemNotFound" xml:space="preserve"><value>This item is no longer in your cart.</value></data>
+  <data name="Cart_ItemsCount" xml:space="preserve"><value>Number of items</value></data>
+  <data name="Cart_ProductNotFound" xml:space="preserve"><value>Item not found.</value></data>
+  <data name="Cart_ProductUnavailable" xml:space="preserve"><value>Sorry, this item is currently unavailable.</value></data>
+  <data name="Cart_RemoveUnavailable" xml:space="preserve"><value>Remove the unavailable items first.</value></data>
+  <data name="Cart_Removed" xml:space="preserve"><value>Item removed from your cart.</value></data>
+  <data name="Cart_Subtitle" xml:space="preserve"><value>Review your order before confirming</value></data>
+  <data name="Cart_Summary" xml:space="preserve"><value>Order Summary</value></data>
+  <data name="Cart_Title" xml:space="preserve"><value>Shopping Cart</value></data>
+  <data name="Cart_Updated" xml:space="preserve"><value>Cart updated.</value></data>
+  <data name="Checkout_NamePlaceholder" xml:space="preserve"><value>e.g. Ahmed</value></data>
+  <data name="Checkout_NoPayment" xml:space="preserve"><value>Payment is made inside the café when your order is served. No online payment or delivery.</value></data>
+  <data name="Checkout_NotesPlaceholder" xml:space="preserve"><value>e.g. no sugar, less ice…</value></data>
+  <data name="Checkout_OrderItems" xml:space="preserve"><value>Order items</value></data>
+  <data name="Checkout_Subtitle" xml:space="preserve"><value>Enter your name and table number to send your order</value></data>
+  <data name="Checkout_TableHint" xml:space="preserve"><value>The table number is shown on your table (1 – 50).</value></data>
+  <data name="Checkout_TablePlaceholder" xml:space="preserve"><value>e.g. 7</value></data>
+  <data name="Checkout_Title" xml:space="preserve"><value>Checkout</value></data>
+  <data name="Checkout_YourDetails" xml:space="preserve"><value>Your details</value></data>
+  <data name="Confirm_LiveStatus" xml:space="preserve"><value>The order status on this page updates automatically.</value></data>
+  <data name="Confirm_Text" xml:space="preserve"><value>Thank you, {0}! Our team is now taking care of your order.</value></data>
+  <data name="Confirm_Title" xml:space="preserve"><value>Your order has been received!</value></data>
+  <data name="Contact_CallNow" xml:space="preserve"><value>Call now</value></data>
+  <data name="Contact_Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Contact_OpenMap" xml:space="preserve"><value>Open map</value></data>
+  <data name="Contact_OrderText" xml:space="preserve"><value>Pick your items from the menu, enter your table number, and our team will receive your order instantly.</value></data>
+  <data name="Contact_OrderTitle" xml:space="preserve"><value>Are you at the café right now?</value></data>
+  <data name="Contact_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Contact_SendMessage" xml:space="preserve"><value>Send a message</value></data>
+  <data name="Contact_Subtitle" xml:space="preserve"><value>We are always happy to hear from you and welcome you</value></data>
+  <data name="Contact_Title" xml:space="preserve"><value>Contact Us</value></data>
+  <data name="Contact_WhatsApp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="Dash_CompletedOrders" xml:space="preserve"><value>Completed Orders</value></data>
+  <data name="Dash_FilterAll" xml:space="preserve"><value>All orders</value></data>
+  <data name="Dash_Live" xml:space="preserve"><value>Live updates</value></data>
+  <data name="Dash_NewOrderArrived" xml:space="preserve"><value>A new order has arrived!</value></data>
+  <data name="Dash_NewOrders" xml:space="preserve"><value>New Orders</value></data>
+  <data name="Dash_NoOrders" xml:space="preserve"><value>There are no orders right now.</value></data>
+  <data name="Dash_OrderDetails" xml:space="preserve"><value>Order Details</value></data>
+  <data name="Dash_OrderedItems" xml:space="preserve"><value>Items &amp; add-ons</value></data>
+  <data name="Dash_PendingOrders" xml:space="preserve"><value>Pending Orders</value></data>
+  <data name="Dash_PreparingOrders" xml:space="preserve"><value>Preparing Orders</value></data>
+  <data name="Dash_ReadyOrders" xml:space="preserve"><value>Ready Orders</value></data>
+  <data name="Dash_SoundOff" xml:space="preserve"><value>Enable sound alerts</value></data>
+  <data name="Dash_SoundOn" xml:space="preserve"><value>Sound alerts on</value></data>
+  <data name="Dash_StatusChanged" xml:space="preserve"><value>Order status changed to: {0}</value></data>
+  <data name="Dash_StatusNotAllowed" xml:space="preserve"><value>The order cannot be moved to this status.</value></data>
+  <data name="Dash_TotalOrders" xml:space="preserve"><value>Total Orders</value></data>
+  <data name="Dash_TotalSales" xml:space="preserve"><value>Total Sales (completed)</value></data>
+  <data name="Error_Text" xml:space="preserve"><value>An unexpected error occurred while processing your request.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Sorry, something went wrong</value></data>
+  <data name="F_AdditionalPrice" xml:space="preserve"><value>Additional price</value></data>
+  <data name="F_AddonNameAr" xml:space="preserve"><value>Add-on name (Arabic)</value></data>
+  <data name="F_AddonNameEn" xml:space="preserve"><value>Add-on name (English)</value></data>
+  <data name="F_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="F_CategoryNameAr" xml:space="preserve"><value>Category name (Arabic)</value></data>
+  <data name="F_CategoryNameEn" xml:space="preserve"><value>Category name (English)</value></data>
+  <data name="F_CustomerName" xml:space="preserve"><value>Customer name</value></data>
+  <data name="F_DescriptionAr" xml:space="preserve"><value>Description (Arabic)</value></data>
+  <data name="F_DescriptionEn" xml:space="preserve"><value>Description (English)</value></data>
+  <data name="F_DisplayOrder" xml:space="preserve"><value>Display order</value></data>
+  <data name="F_FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="F_Icon" xml:space="preserve"><value>Icon</value></data>
+  <data name="F_Image" xml:space="preserve"><value>Image</value></data>
+  <data name="F_ImageFile" xml:space="preserve"><value>Product image</value></data>
+  <data name="F_IsAvailable" xml:space="preserve"><value>Available</value></data>
+  <data name="F_IsDrinkCategory" xml:space="preserve"><value>Drinks category</value></data>
+  <data name="F_IsFeatured" xml:space="preserve"><value>Featured (shown on home page)</value></data>
+  <data name="F_IsSpecialOffer" xml:space="preserve"><value>Special offer / combo</value></data>
+  <data name="F_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="F_OrderDate" xml:space="preserve"><value>Order date</value></data>
+  <data name="F_OrderNumber" xml:space="preserve"><value>Order number</value></data>
+  <data name="F_OrderStatus" xml:space="preserve"><value>Order status</value></data>
+  <data name="F_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="F_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="F_Product" xml:space="preserve"><value>Product</value></data>
+  <data name="F_ProductNameAr" xml:space="preserve"><value>Product name (Arabic)</value></data>
+  <data name="F_ProductNameEn" xml:space="preserve"><value>Product name (English)</value></data>
+  <data name="F_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="F_RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="F_Subtotal" xml:space="preserve"><value>Subtotal</value></data>
+  <data name="F_TableNumber" xml:space="preserve"><value>Table number</value></data>
+  <data name="F_TotalAmount" xml:space="preserve"><value>Total amount</value></data>
+  <data name="F_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="F_UserName" xml:space="preserve"><value>Username</value></data>
+  <data name="Feature_Ambience" xml:space="preserve"><value>Cozy ambience</value></data>
+  <data name="Feature_Coffee" xml:space="preserve"><value>Specialty coffee</value></data>
+  <data name="Feature_Desserts" xml:space="preserve"><value>Fresh desserts</value></data>
+  <data name="Footer_About" xml:space="preserve"><value>A café that brings together a calm atmosphere and distinctive taste in the heart of Al Mukalla.</value></data>
+  <data name="Footer_Contact" xml:space="preserve"><value>Contact Info</value></data>
+  <data name="Footer_Hours" xml:space="preserve"><value>Opening Hours</value></data>
+  <data name="Footer_Links" xml:space="preserve"><value>Quick Links</value></data>
+  <data name="Footer_Rights" xml:space="preserve"><value>All rights reserved</value></data>
+  <data name="Hero_Description" xml:space="preserve"><value>Welcome to Riwaq, your destination for the finest coffee moments and distinctive flavours in the heart of Al Mukalla.</value></data>
+  <data name="Hero_Tagline" xml:space="preserve"><value>Where Every Sip Tells a Story.</value></data>
+  <data name="Hero_Title" xml:space="preserve"><value>Welcome to Riwaq Café</value></data>
+  <data name="Hint_Icon" xml:space="preserve"><value>A Bootstrap Icons name such as bi-cup-hot</value></data>
+  <data name="Hint_Image" xml:space="preserve"><value>Allowed types: {0} – maximum size {1} MB.</value></data>
+  <data name="Hint_KeepImage" xml:space="preserve"><value>Leave the image field empty to keep the current image.</value></data>
+  <data name="Home_FeaturedKicker" xml:space="preserve"><value>Our picks</value></data>
+  <data name="Home_FeaturedSub" xml:space="preserve"><value>The most loved items by Riwaq guests – try them today.</value></data>
+  <data name="Home_FeaturedTitle" xml:space="preserve"><value>Featured Menu Items</value></data>
+  <data name="Home_IntroKicker" xml:space="preserve"><value>Our story in brief</value></data>
+  <data name="Home_IntroText" xml:space="preserve"><value>At Riwaq we serve specialty coffee, refreshing drinks and fresh desserts in a warm place for family and friends. Order directly from your table and we will bring it to you with care.</value></data>
+  <data name="Home_IntroTitle" xml:space="preserve"><value>A calm atmosphere and an unforgettable taste</value></data>
+  <data name="Home_OffersKicker" xml:space="preserve"><value>Save more</value></data>
+  <data name="Home_OffersSub" xml:space="preserve"><value>Hand-picked combos at special prices to share the moment with the people you love.</value></data>
+  <data name="Home_OffersTitle" xml:space="preserve"><value>Special Offers &amp; Combos</value></data>
+  <data name="Home_PopularDesserts" xml:space="preserve"><value>Popular Desserts &amp; Bakery</value></data>
+  <data name="Home_PopularDrinks" xml:space="preserve"><value>Popular Drinks</value></data>
+  <data name="Hours_Daily" xml:space="preserve"><value>Daily, Saturday to Friday</value></data>
+  <data name="Hours_Time" xml:space="preserve"><value>7:00 AM – 12:00 midnight</value></data>
+  <data name="Lbl_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Lbl_Available" xml:space="preserve"><value>Available</value></data>
+  <data name="Lbl_ExtrasAvailable" xml:space="preserve"><value>Extras available</value></data>
+  <data name="Lbl_No" xml:space="preserve"><value>No</value></data>
+  <data name="Lbl_Offer" xml:space="preserve"><value>Special offer</value></data>
+  <data name="Lbl_Popular" xml:space="preserve"><value>Popular</value></data>
+  <data name="Lbl_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Lbl_Product" xml:space="preserve"><value>Item</value></data>
+  <data name="Lbl_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Lbl_SelectCategory" xml:space="preserve"><value>— Select a category —</value></data>
+  <data name="Lbl_SelectProduct" xml:space="preserve"><value>— Select a product —</value></data>
+  <data name="Lbl_Subtotal" xml:space="preserve"><value>Subtotal</value></data>
+  <data name="Lbl_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Lbl_Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Lbl_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="Lbl_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Login_Invalid" xml:space="preserve"><value>Invalid username or password.</value></data>
+  <data name="Login_Subtitle" xml:space="preserve"><value>For Riwaq staff only</value></data>
+  <data name="Login_Title" xml:space="preserve"><value>Employee Login</value></data>
+  <data name="Menu_All" xml:space="preserve"><value>All</value></data>
+  <data name="Menu_Categories" xml:space="preserve"><value>Menu categories</value></data>
+  <data name="Menu_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="Menu_NoResults" xml:space="preserve"><value>No items match your search.</value></data>
+  <data name="Menu_ResultsFor" xml:space="preserve"><value>{0} result(s) for “{1}”</value></data>
+  <data name="Menu_SearchPlaceholder" xml:space="preserve"><value>Search for a drink or dessert…</value></data>
+  <data name="Menu_Subtitle" xml:space="preserve"><value>Choose what you love and add it to your cart</value></data>
+  <data name="Menu_Title" xml:space="preserve"><value>Riwaq Menu</value></data>
+  <data name="Modal_ChooseExtras" xml:space="preserve"><value>Choose your extras</value></data>
+  <data name="Modal_Extras" xml:space="preserve"><value>Extras (optional)</value></data>
+  <data name="Msg_AddonHasOrders" xml:space="preserve"><value>An add-on used in past orders cannot be deleted.</value></data>
+  <data name="Msg_CategoryHasProducts" xml:space="preserve"><value>A category that contains products cannot be deleted. Move or delete its products first.</value></data>
+  <data name="Msg_ConfirmDelete" xml:space="preserve"><value>Are you sure you want to delete this? This cannot be undone.</value></data>
+  <data name="Msg_Created" xml:space="preserve"><value>Created successfully.</value></data>
+  <data name="Msg_Deleted" xml:space="preserve"><value>Deleted successfully.</value></data>
+  <data name="Msg_GenericError" xml:space="preserve"><value>Something went wrong, please try again.</value></data>
+  <data name="Msg_ProductHasOrders" xml:space="preserve"><value>This product appears in past orders, so it was hidden (marked unavailable) instead of deleted.</value></data>
+  <data name="Msg_ProductHasOrdersWarning" xml:space="preserve"><value>This product appears in past orders; confirming will hide it instead of deleting it, to keep the order history.</value></data>
+  <data name="Msg_Updated" xml:space="preserve"><value>Changes saved.</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>About Us</value></data>
+  <data name="Nav_Cart" xml:space="preserve"><value>Shopping Cart</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Orders Dashboard</value></data>
+  <data name="Nav_EmployeeLogin" xml:space="preserve"><value>Employee Login</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Nav_Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Nav_Toggle" xml:space="preserve"><value>Toggle navigation</value></data>
+  <data name="Order_EmptyCart" xml:space="preserve"><value>Your cart is empty – add some items first.</value></data>
+  <data name="Order_InvalidAddon" xml:space="preserve"><value>One of the selected extras is not valid for this item.</value></data>
+  <data name="Order_InvalidTotal" xml:space="preserve"><value>The order total is not valid.</value></data>
+  <data name="Order_ProductMissing" xml:space="preserve"><value>One of the items in your cart no longer exists.</value></data>
+  <data name="Order_ProductUnavailable" xml:space="preserve"><value>One of the items in your cart is currently unavailable.</value></data>
+  <data name="Role_Admin" xml:space="preserve"><value>Manager</value></data>
+  <data name="Role_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="Status_Accepted" xml:space="preserve"><value>Accepted – Pending</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Status_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Status_New" xml:space="preserve"><value>New</value></data>
+  <data name="Status_Preparing" xml:space="preserve"><value>Preparing</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Val_AddonPriceRange" xml:space="preserve"><value>The additional price must be zero or more.</value></data>
+  <data name="Val_CustomerNameRequired" xml:space="preserve"><value>Customer name is required.</value></data>
+  <data name="Val_FileExtension" xml:space="preserve"><value>File type not allowed. Allowed types: {0}</value></data>
+  <data name="Val_FileSize" xml:space="preserve"><value>The image must be smaller than {0} MB.</value></data>
+  <data name="Val_IconFormat" xml:space="preserve"><value>The icon name must start with bi- (e.g. bi-cup-hot).</value></data>
+  <data name="Val_ImageRequired" xml:space="preserve"><value>A product image is required.</value></data>
+  <data name="Val_InvalidForField" xml:space="preserve"><value>The value entered for {0} is invalid.</value></data>
+  <data name="Val_InvalidGeneric" xml:space="preserve"><value>The value entered is invalid.</value></data>
+  <data name="Val_InvalidValue" xml:space="preserve"><value>The value '{0}' is not valid for {1}.</value></data>
+  <data name="Val_InvalidValueOnly" xml:space="preserve"><value>The value '{0}' is invalid.</value></data>
+  <data name="Val_MustBeNumber" xml:space="preserve"><value>{0} must be a number.</value></data>
+  <data name="Val_NameFormat" xml:space="preserve"><value>The name must contain letters only (no numbers or symbols).</value></data>
+  <data name="Val_PriceRange" xml:space="preserve"><value>Price must be greater than zero.</value></data>
+  <data name="Val_ProductNameRequired" xml:space="preserve"><value>Product name is required.</value></data>
+  <data name="Val_QuantityRange" xml:space="preserve"><value>Quantity must be between {1} and {2}.</value></data>
+  <data name="Val_Range" xml:space="preserve"><value>{0} must be between {1} and {2}.</value></data>
+  <data name="Val_Required" xml:space="preserve"><value>The {0} field is required.</value></data>
+  <data name="Val_SelectCategory" xml:space="preserve"><value>Please select a valid category.</value></data>
+  <data name="Val_SelectProduct" xml:space="preserve"><value>Please select a valid product.</value></data>
+  <data name="Val_StringLengthMax" xml:space="preserve"><value>{0} must not exceed {1} characters.</value></data>
+  <data name="Val_StringLengthRange" xml:space="preserve"><value>{0} must be between {2} and {1} characters.</value></data>
+  <data name="Val_TableRange" xml:space="preserve"><value>Table number must be between {1} and {2}.</value></data>
+  <data name="Val_TableRequired" xml:space="preserve"><value>Table number is required.</value></data>
+  <data name="Val_UserNameFormat" xml:space="preserve"><value>The username may only contain English letters, numbers, _ and .</value></data>
+  <data name="Val_ValueMissing" xml:space="preserve"><value>Please enter a value for {0}.</value></data>
+  <data name="Value_Freshness" xml:space="preserve"><value>Freshness</value></data>
+  <data name="Value_FreshnessText" xml:space="preserve"><value>Desserts and pastries prepared fresh every day.</value></data>
+  <data name="Value_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Value_QualityText" xml:space="preserve"><value>We choose the finest coffee beans and fresh ingredients every day.</value></data>
+  <data name="Value_Service" xml:space="preserve"><value>Great Service</value></data>
+  <data name="Value_ServiceText" xml:space="preserve"><value>A friendly team that cares about every detail of your order.</value></data>
+  <data name="Value_Warmth" xml:space="preserve"><value>Warmth</value></data>
+  <data name="Value_WarmthText" xml:space="preserve"><value>A comfortable place for family and friends.</value></data>
+</root>

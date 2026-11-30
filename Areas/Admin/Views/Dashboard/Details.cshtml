@@ -1,0 +1,33 @@
+@model Order
+@{
+    ViewData["Title"] = L["Dash_OrderDetails"];
+}
+<div class="panel">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="text-muted small">@L["F_OrderNumber"]</div>
+            <div class="fs-3 fw-bold" dir="ltr">@Model.OrderNumber</div>
+        </div>
+        <partial name="_StatusBadge" model="Model.OrderStatus" />
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4"><div class="mini-stat"><span>@L["F_CustomerName"]</span><strong>@Model.CustomerName</strong></div></div>
+        <div class="col-sm-4"><div class="mini-stat"><span>@L["F_TableNumber"]</span><strong>@Model.TableNumber</strong></div></div>
+        <div class="col-sm-4"><div class="mini-stat"><span>@L["F_OrderDate"]</span><strong dir="ltr">@Lang.Date(Model.OrderDate)</strong></div></div>
+    </div>
+
+    <partial name="_OrderItems" model="Model" />
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        @foreach (var next in OrderService.NextStatuses(Model.OrderStatus))
+        {
+            <form asp-action="ChangeStatus" method="post">
+                <input type="hidden" name="id" value="@Model.OrderId" />
+                <input type="hidden" name="status" value="@next" />
+                <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = Model.OrderId })" />
+                <button type="submit" class="btn action-@next.ToString().ToLowerInvariant()">@L["Action_" + next]</button>
+            </form>
+        }
+        <a asp-action="Index" class="btn btn-outline-riwaq">@L["Btn_BackToDashboard"]</a>
+    </div>
+</div>

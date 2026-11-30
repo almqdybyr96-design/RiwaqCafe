@@ -1,0 +1,11 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = L["Btn_AddProduct"];
+}
+<div class="panel form-panel">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <partial name="_ProductFields" model="Model" />
+        <partial name="_FormButtons" model='"Btn_Create"' />
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

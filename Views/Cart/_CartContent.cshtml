@@ -1,0 +1,123 @@
+@model CartViewModel
+@if (Model.IsEmpty)
+{
+    <div class="empty-state">
+        <i class="bi bi-bag"></i>
+        <h3>@L["Cart_Empty"]</h3>
+        <p>@L["Cart_EmptyText"]</p>
+        <a asp-area="" asp-controller="Menu" asp-action="Index" class="btn btn-riwaq btn-lg"><i class="bi bi-journal-richtext"></i> @L["Btn_ExploreMenu"]</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            @if (Model.HasUnavailable)
+            {
+                <div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i> @L["Cart_HasUnavailable"]</div>
+            }
+            @{ var index = 0; }
+            @foreach (var line in Model.Lines)
+            {
+                index++;
+                <div class="cart-line @(line.IsAvailable ? "" : "is-unavailable")">
+                    <img src="@line.ImageUrl" data-fb="@ProductImage.Fallback(line.ImageUrl)" alt="@line.ProductName" class="cart-img" />
+                    <div class="cart-info">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <h3 class="cart-name">@line.ProductName</h3>
+                                <div class="text-muted small">@L["Lbl_Price"]: @Lang.Price(line.BasePrice)</div>
+                                @if (!line.IsAvailable)
+                                {
+                                    <span class="badge bg-danger mt-1">@L["Lbl_Unavailable"]</span>
+                                }
+                            </div>
+                            <form asp-area="" asp-controller="Cart" asp-action="Remove" method="post" class="js-cart-form">
+                                <input type="hidden" name="key" value="@line.Key" />
+                                <button type="submit" class="btn btn-icon btn-remove" title="@L["Btn_Remove"]" aria-label="@L["Btn_Remove"]"><i class="bi bi-trash3"></i></button>
+                            </form>
+                        </div>
+
+                        @if (line.SelectedAddons.Any())
+                        {
+                            <div class="mt-2">
+                                @foreach (var a in line.SelectedAddons)
+                                {
+                                    <span class="addon-chip">+ @a.Name (@Lang.Price(a.Price))</span>
+                                }
+                            </div>
+                        }
+
+                        <div class="cart-controls">
+                            <div class="qty-control">
+                                <form asp-area="" asp-controller="Cart" asp-action="ChangeQuantity" method="post" class="js-cart-form">
+                                    <input type="hidden" name="key" value="@line.Key" />
+                                    <input type="hidden" name="delta" value="-1" />
+                                    <button type="submit" class="qty-btn" aria-label="@L["Btn_Decrease"]"><i class="bi bi-dash"></i></button>
+                                </form>
+                                <span class="qty-value">@line.Quantity</span>
+                                <form asp-area="" asp-controller="Cart" asp-action="ChangeQuantity" method="post" class="js-cart-form">
+                                    <input type="hidden" name="key" value="@line.Key" />
+                                    <input type="hidden" name="delta" value="1" />
+                                    <button type="submit" class="qty-btn" aria-label="@L["Btn_Increase"]" disabled="@(!line.IsAvailable)"><i class="bi bi-plus"></i></button>
+                                </form>
+                            </div>
+                            <div class="cart-line-prices">
+                                <div class="small text-muted">@L["Lbl_UnitPrice"]: @Lang.Price(line.UnitPrice)</div>
+                                <div class="cart-subtotal">@Lang.Price(line.Subtotal)</div>
+                            </div>
+                        </div>
+
+                        @if (line.Addons.Count > 0 && line.IsAvailable)
+                        {
+                            <button class="btn btn-link link-gold p-0 mt-2 small" type="button" data-bs-toggle="collapse" data-bs-target="#extras-@index" aria-expanded="false">
+                                <i class="bi bi-plus-circle"></i> @L["Cart_EditExtras"]
+                            </button>
+                            <div class="collapse" id="extras-@index">
+                                <form asp-area="" asp-controller="Cart" asp-action="UpdateAddons" method="post" class="js-cart-form extras-form">
+                                    <input type="hidden" name="key" value="@line.Key" />
+                                    <div class="addon-list">
+                                        @foreach (var a in line.Addons)
+                                        {
+                                            <label class="addon-option">
+                                                <input type="checkbox" class="form-check-input" name="addonIds" value="@a.AddonId" checked="@a.Selected" />
+                                                <span class="addon-name">@a.Name</span>
+                                                <span class="addon-price">+@Lang.Price(a.Price)</span>
+                                            </label>
+                                        }
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-riwaq btn-sm mt-2">@L["Btn_SaveExtras"]</button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="summary-card sticky-lg-top">
+                <h3 class="summary-title">@L["Cart_Summary"]</h3>
+                <div class="summary-row"><span>@L["Cart_ItemsCount"]</span><strong>@Model.ItemCount</strong></div>
+                @foreach (var line in Model.Lines.Where(l => l.IsAvailable))
+                {
+                    <div class="summary-row small text-muted"><span>@line.ProductName × @line.Quantity</span><span>@Lang.Price(line.Subtotal)</span></div>
+                }
+                <div class="summary-total"><span>@L["Lbl_Total"]</span><strong id="cart-total">@Lang.Price(Model.Total)</strong></div>
+                @if (Model.HasUnavailable)
+                {
+                    <button type="button" class="btn btn-riwaq btn-lg w-100" disabled>@L["Btn_Checkout"]</button>
+                    <p class="small text-danger mt-2">@L["Cart_RemoveUnavailable"]</p>
+                }
+                else
+                {
+                    <a asp-area="" asp-controller="Checkout" asp-action="Index" class="btn btn-riwaq btn-lg w-100"><i class="bi bi-check2-circle"></i> @L["Btn_Checkout"]</a>
+                }
+                <a asp-area="" asp-controller="Menu" asp-action="Index" class="btn btn-outline-riwaq w-100 mt-2"><i class="bi bi-arrow-repeat"></i> @L["Btn_ContinueShopping"]</a>
+                <form asp-area="" asp-controller="Cart" asp-action="Clear" method="post" class="mt-2">
+                    <button type="submit" class="btn btn-link text-danger w-100 small">@L["Btn_ClearCart"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+}

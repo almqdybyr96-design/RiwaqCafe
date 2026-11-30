@@ -1,0 +1,70 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = L["Checkout_Title"];
+}
+@await Html.PartialAsync("_PageHeader", new PageHeaderModel(L["Checkout_Title"].Value, L["Checkout_Subtitle"].Value))
+
+<section class="section pt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="form-card">
+                    <h3 class="summary-title"><i class="bi bi-person"></i> @L["Checkout_YourDetails"]</h3>
+                    <form asp-action="Index" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger validation-summary" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="CustomerName" class="form-label"></label>
+                            <input asp-for="CustomerName" class="form-control form-control-lg" autocomplete="name" placeholder="@L["Checkout_NamePlaceholder"]" />
+                            <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="TableNumber" class="form-label"></label>
+                            <input asp-for="TableNumber" type="number" min="1" max="50" class="form-control form-control-lg" placeholder="@L["Checkout_TablePlaceholder"]" />
+                            <span asp-validation-for="TableNumber" class="text-danger small"></span>
+                            <div class="form-text">@L["Checkout_TableHint"]</div>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Notes" class="form-label"></label>
+                            <textarea asp-for="Notes" rows="3" class="form-control" placeholder="@L["Checkout_NotesPlaceholder"]"></textarea>
+                            <span asp-validation-for="Notes" class="text-danger small"></span>
+                        </div>
+                        <div class="alert alert-cream small"><i class="bi bi-info-circle"></i> @L["Checkout_NoPayment"]</div>
+                        <button type="submit" class="btn btn-riwaq btn-lg w-100" disabled="@Model.Cart.HasUnavailable">
+                            <i class="bi bi-check2-circle"></i> @L["Btn_ConfirmOrder"]
+                        </button>
+                        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-riwaq w-100 mt-2"><i class="bi bi-pencil"></i> @L["Btn_EditCart"]</a>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="summary-card">
+                    <h3 class="summary-title"><i class="bi bi-receipt"></i> @L["Checkout_OrderItems"]</h3>
+                    @foreach (var line in Model.Cart.Lines)
+                    {
+                        <div class="checkout-line @(line.IsAvailable ? "" : "is-unavailable")">
+                            <img src="@line.ImageUrl" data-fb="@ProductImage.Fallback(line.ImageUrl)" alt="" class="thumb-sm" />
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold">@line.ProductName <span class="text-muted">× @line.Quantity</span></div>
+                                @foreach (var a in line.SelectedAddons)
+                                {
+                                    <div class="addon-chip">+ @a.Name (@Lang.Price(a.Price))</div>
+                                }
+                                @if (!line.IsAvailable)
+                                {
+                                    <span class="badge bg-danger">@L["Lbl_Unavailable"]</span>
+                                }
+                            </div>
+                            <div class="fw-semibold text-nowrap">@Lang.Price(line.Subtotal)</div>
+                        </div>
+                    }
+                    <div class="summary-total"><span>@L["Lbl_Total"]</span><strong>@Lang.Price(Model.Cart.Total)</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

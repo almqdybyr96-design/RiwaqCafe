@@ -1,0 +1,13 @@
+@model Product
+@{
+    ViewData["Title"] = L["Admin_DeleteProduct"];
+    var hasOrders = ViewData["HasOrders"] as bool? ?? false;
+}
+<div class="panel">
+    <partial name="_ProductInfo" model="Model" />
+    @if (hasOrders)
+    {
+        <div class="alert alert-warning mt-4"><i class="bi bi-info-circle"></i> @L["Msg_ProductHasOrdersWarning"]</div>
+    }
+    <partial name="_DeleteBox" model="Model.ProductId" />
+</div>
